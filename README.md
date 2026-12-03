@@ -184,13 +184,15 @@ Las clases de cada proyecto se copiaron de su repositorio original y se les agre
 
 ## Documentación
 
-Cada proyecto tiene su documentación con las cinco fases (contextualización, requerimientos, diseño UML, codificación y pruebas):
+Cada proyecto tiene su documentación con las cinco fases (contextualización, requerimientos, diseño UML, codificación y pruebas). Los PDF de `docs/documentacion/` se exportaron el 3 de diciembre de 2026 de los documentos del equipo en Google Docs, los mismos que enlaza el documento "Codigos" del equipo.
 
-1. [Resistencia](docs/documentacion/01_Resistencia.pdf)
-2. [Carrito de compras](docs/documentacion/02_Carrito_de_compras.pdf)
-3. [Navegador web](docs/documentacion/03_Navegador_web.pdf)
-4. [Cola de impresión](docs/documentacion/04_Cola_de_impresion.pdf)
-5. [Sistema de archivos](docs/documentacion/05_Sistema_de_archivos.pdf)
-6. [Ruta mágica · Yucatán](docs/documentacion/06_Ruta_magica_Yucatan.pdf)
+| # | Proyecto | PDF | Documento del equipo | Código original |
+|---|---|---|---|---|
+| 1 | Resistencia | [01_Resistencia.pdf](docs/documentacion/01_Resistencia.pdf) | [Google Docs](https://docs.google.com/document/d/17rqmYfV5xVHuLK88Uzoip_0Ieat7dNEQJUjLeW1Wu8U/edit?usp=sharing) | [resistencia_ord](https://github.com/diegoanahuac/resistencia_ord/tree/Resistencia_main) (rama `Resistencia_main`) |
+| 2 | Carrito de compras | [02_Carrito_de_compras.pdf](docs/documentacion/02_Carrito_de_compras.pdf) | [Google Docs](https://docs.google.com/document/d/1A_P1R_ycjMwA8NWyCn1i-nEY6H44BR2MJwA6zCSXGjw/edit?usp=sharing) | [CarritoDeCompras](https://github.com/CosmicKringle/CarritoDeCompras) |
+| 3 | Navegador web | [03_Navegador_web.pdf](docs/documentacion/03_Navegador_web.pdf) | [Google Docs](https://docs.google.com/document/d/1LpeEfb730S3YAVNxIoeZ-KCLQEl04xUcerMXxReTHmo/edit?usp=sharing) | [Navegador_Web_E5](https://github.com/diegoanahuac/Navegador_Web_E5) |
+| 4 | Cola de impresión | [04_Cola_de_impresion.pdf](docs/documentacion/04_Cola_de_impresion.pdf) | [Google Docs](https://docs.google.com/document/d/1BmTzXMisYF5fR5yW5F9CBpj-7MgqyvDpNvTkOJdo5Sc/edit?usp=sharing) | [ColaImpresion](https://github.com/CosmicKringle/ColaImpresion) |
+| 5 | Sistema de archivos | [05_Sistema_de_archivos.pdf](docs/documentacion/05_Sistema_de_archivos.pdf) | [Google Docs](https://docs.google.com/document/d/1THwalpFkRr4gUVW_XxGbrIg1WVedXAUyyrJewWbBTIk/edit?usp=sharing) | [SistemasdeArchivos](https://github.com/CosmicKringle/SistemasdeArchivos) |
+| 6 | Ruta mágica · Yucatán | [06_Ruta_magica_Yucatan.pdf](docs/documentacion/06_Ruta_magica_Yucatan.pdf) | [Google Docs](https://docs.google.com/document/d/1jLT5_jLDvj77l84rDV-fGR6qZsQGk2Ey5uhs1w_OxFU/edit?usp=sharing) | [vectores/Ruta_Magica_Yucatan](https://github.com/diegoanahuac/vectores/tree/main/Ruta_Magica_Yucatan) (rama `main`; la versión con la que se integró el dashboard está en la rama [`ruta-magica-final`](https://github.com/diegoanahuac/vectores/tree/ruta-magica-final/Ruta_Magica_Yucatan)) |
 
-Repositorios originales: [resistencia_ord](https://github.com/diegoanahuac/resistencia_ord/tree/Resistencia_main), [CarritoDeCompras](https://github.com/CosmicKringle/CarritoDeCompras), [Navegador_Web_E5](https://github.com/diegoanahuac/Navegador_Web_E5), [ColaImpresion](https://github.com/CosmicKringle/ColaImpresion), [SistemasdeArchivos](https://github.com/CosmicKringle/SistemasdeArchivos), [Ruta_Magica_Yucatan](https://github.com/diegoanahuac/vectores/tree/ruta-magica-final/Ruta_Magica_Yucatan).
+Los documentos de Google Docs se pueden abrir sin iniciar sesión. El libro de eLibro que citan varias referencias pide la cuenta de la Anáhuac.
