@@ -184,7 +184,7 @@ Las clases de cada proyecto se copiaron de su repositorio original y se les agre
 
 ## Documentación
 
-Cada proyecto tiene su documentación con las cinco fases (contextualización, requerimientos, diseño UML, codificación y pruebas). Los PDF de `docs/documentacion/` se exportaron el 3 de diciembre de 2026 de los documentos del equipo en Google Docs, los mismos que enlaza el documento "Codigos" del equipo.
+Cada proyecto tiene su documentación con las cinco fases (contextualización, requerimientos, diseño UML, codificación y pruebas) y una sección de integración de un agente de IA. Los PDF de `docs/documentacion/` se exportaron el 4 de diciembre de 2026 de los documentos del equipo en Google Docs, los mismos que enlaza el documento "Codigos" del equipo.
 
 | # | Proyecto | PDF | Documento del equipo | Código original |
 |---|---|---|---|---|
