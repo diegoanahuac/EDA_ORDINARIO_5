@@ -11,5 +11,6 @@ jar --create --file "$salida/EDA_Ordinario.jar" --main-class dashboard.Web -C "$
 mkdir -p "$salida/capturas"
 cp docs/capturas/clase_*.png "$salida/capturas/"
 cp web/index.html "$salida/"
+rm -rf "$salida/ariana" && cp -R web/ariana "$salida/ariana"
 touch "$salida/.nojekyll"
 rm -rf "$tmp"

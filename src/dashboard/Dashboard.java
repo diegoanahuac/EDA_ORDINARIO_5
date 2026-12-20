@@ -1,6 +1,7 @@
 package dashboard;
 
 import dashboard.proyectos.ProyectoArchivos;
+import dashboard.proyectos.ProyectoAriana;
 import dashboard.proyectos.ProyectoCarrito;
 import dashboard.proyectos.ProyectoCola;
 import dashboard.proyectos.ProyectoNavegador;
@@ -11,6 +12,7 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.GradientPaint;
 import java.awt.GridLayout;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -23,6 +25,7 @@ import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 import javax.swing.UIManager;
 
 /**
@@ -58,6 +61,7 @@ public class Dashboard extends JFrame {
         for (PanelProyecto p : proyectos) {
             contenido.add(p, clave(p.getNumero()));
         }
+        contenido.add(new ProyectoAriana(), ProyectoAriana.CLAVE);
 
         JPanel raiz = new JPanel(new BorderLayout());
         raiz.add(crearLateral(), BorderLayout.WEST);
@@ -131,6 +135,11 @@ public class Dashboard extends JFrame {
             agregarMenu(lista, new ElementoMenu(clave(i + 1), String.valueOf(i + 1),
                     datos[i][0], datos[i][1], Tema.ACENTOS[i]));
         }
+        // Debajo de la Ruta mágica: el proyecto 19, con una estrellita que parpadea.
+        ElementoMenu ariana = new ElementoMenu(ProyectoAriana.CLAVE, "19", "Algoritmo Ariana",
+                "Proyecto secreto", ProyectoAriana.ACENTO);
+        agregarMenu(lista, ariana);
+        new Timer(120, e -> ariana.repaint()).start();
         return lateral;
     }
 
@@ -190,8 +199,20 @@ public class Dashboard extends JFrame {
                 g2.fillRoundRect(0, 14, 4, getHeight() - 28, 4, 4);
             }
             Color circulo = color.equals(Color.WHITE) ? Tema.AZUL_MEDIO : color;
-            g2.setColor(circulo);
+            boolean secreto = ProyectoAriana.CLAVE.equals(destino);
+            if (secreto) {
+                g2.setPaint(new GradientPaint(14, 14, new Color(0xF5B700), 44, 44, color));
+            } else {
+                g2.setColor(circulo);
+            }
             g2.fillOval(14, 14, 30, 30);
+            if (secreto) {
+                double fase = (System.currentTimeMillis() % 1900) / 1900.0 * Math.PI * 2;
+                float brillo = (float) (0.35 + 0.65 * Math.abs(Math.sin(fase)));
+                double tam = 4 + 2.5 * brillo;
+                g2.setColor(new Color(1f, 0.82f, 0.4f, brillo));
+                g2.fill(ProyectoAriana.estrella(getWidth() - 18, getHeight() / 2.0 - 1, tam, tam * 0.42));
+            }
             g2.setColor(Color.WHITE);
             g2.setFont(Tema.TEXTO_NEGRITA);
             Tema.centrado(g2, marca, 29, 34);

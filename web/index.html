@@ -21,6 +21,9 @@
   figure { margin: 0; background: #fff; border: 1px solid #d0d5dd; border-radius: 10px; overflow: hidden; }
   figure img { width: 100%; display: block; }
   figcaption { padding: 8px 12px; font-size: 14px; }
+  #ariana { position: fixed; inset: 0; z-index: 1000; background: #050816; }
+  #ariana[hidden] { display: none; }
+  #ariana iframe { display: block; width: 100%; height: 100%; border: 0; }
 </style>
 </head>
 <body>
@@ -45,18 +48,36 @@
     <figure><a href="capturas/clase_06_ruta.png"><img loading="lazy" src="capturas/clase_06_ruta.png" alt="Código y clase del proyecto Ruta mágica"></a><figcaption>6. Ruta mágica · grafos y Dijkstra</figcaption></figure>
   </div>
 </main>
+<div id="ariana" hidden><iframe id="arianaJuego" title="19 Vueltas al Sol" allow="autoplay; fullscreen"></iframe></div>
 <script src="https://cjrtnc.leaningtech.com/4.3/loader.js"></script>
 <script>
   const marco = document.getElementById('marco'), app = document.getElementById('app'), aviso = document.getElementById('aviso');
   // Sin escalar con CSS: CheerpJ no corrige la posición de los clics. La ventana
   // de Java toma el tamaño de la página (mínimo 1180 x 760, el del dashboard).
+  // Proyecto 19: el botón «Lanzar el cohete» de Java llama a abrirJuegoWeb, que abre el juego encima.
+  const capaAriana = document.getElementById('ariana'), juegoAriana = document.getElementById('arianaJuego');
+  function abrirAriana() {
+    juegoAriana.src = 'ariana/';
+    capaAriana.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => juegoAriana.focus(), 150);
+  }
+  function cerrarAriana() {
+    capaAriana.hidden = true;
+    juegoAriana.src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'cerrarAriana') cerrarAriana(); });
   const ancho = Math.max(1180, Math.min(1380, marco.clientWidth));
   const alto = Math.max(760, Math.min(880, innerHeight - 110));
   app.style.width = ancho + 'px';
   app.style.height = alto + 'px';
   (async () => {
     try {
-      await cheerpjInit({ version: 11, status: 'splash' });
+      await cheerpjInit({
+        version: 11, status: 'splash',
+        natives: { async Java_dashboard_proyectos_ProyectoAriana_abrirJuegoWeb(lib) { abrirAriana(); } }
+      });
       cheerpjCreateDisplay(ancho, alto, app);
       const base = location.pathname.replace(/[^/]*$/, '');
       cheerpjRunMain('dashboard.Web', '/app' + base + 'EDA_Ordinario.jar', String(ancho), String(alto))
